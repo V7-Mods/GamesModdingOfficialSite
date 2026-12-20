@@ -422,6 +422,91 @@ function showPage(pageName) {
 }
 
 </script>
+------------------------------------------------------------
 
+<!-- GAMES MODDING MUSIC PLAYER -->
+<div id="gm-music-player">
+  <audio id="gm-audio" loop preload="auto">
+    <source src="downloads/1018(2).mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="gm-mute" type="button" aria-label="Mute music">
+    🔊
+  </button>
+
+  <input
+    id="gm-volume"
+    type="range"
+    min="0"
+    max="1"
+    step="0.01"
+    value="0.5"
+    aria-label="Music volume"
+  >
+</div>
+
+<style>
+#gm-music-player {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #080808;
+  border: 1px solid #00aaff;
+  border-radius: 12px;
+  box-shadow: 0 0 12px #00aaff55;
+}
+
+#gm-mute {
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+#gm-volume {
+  width: 100px;
+  accent-color: #00aaff;
+  cursor: pointer;
+}
+</style>
+
+<script>
+(() => {
+  const audio = document.getElementById("gm-audio");
+  const mute = document.getElementById("gm-mute");
+  const volume = document.getElementById("gm-volume");
+
+  audio.volume = 0.5;
+
+  volume.addEventListener("input", () => {
+    audio.volume = Number(volume.value);
+    audio.muted = audio.volume === 0;
+    mute.textContent = audio.muted ? "🔇" : "🔊";
+  });
+
+  mute.addEventListener("click", () => {
+    audio.muted = !audio.muted;
+    mute.textContent = audio.muted ? "🔇" : "🔊";
+  });
+
+  // Browsers require user interaction before starting audio.
+  function startMusic() {
+    audio.play().catch(() => {});
+    document.removeEventListener("click", startMusic);
+    document.removeEventListener("keydown", startMusic);
+  }
+
+  document.addEventListener("click", startMusic);
+  document.addEventListener("keydown", startMusic);
+})();
+</script>
+
+------------------------------------------------------------
 </body>
 </html>
