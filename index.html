@@ -406,22 +406,6 @@ footer {
 
 <script>
 -------------------------------------------------------------
-function showPage(pageName) {
-
-    const pages = document.querySelectorAll(".page");
-
-    pages.forEach(function(page) {
-        page.classList.remove("active");
-    });
-
-    document
-        .getElementById(pageName)
-        .classList.add("active");
-
-    window.scrollTo(0, 0);
-}
-
-</script>
 
 <style>
 #gm-music {
@@ -430,13 +414,19 @@ function showPage(pageName) {
     right: 20px;
     width: 245px;
     padding: 15px;
-    background: rgba(8,8,12,0.94);
+    background: rgba(8, 8, 12, 0.94);
     border: 1px solid #008cff;
     border-radius: 13px;
     color: white;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     z-index: 9999;
     box-shadow: 0 0 12px #008cff55;
+}
+
+#gm-music-header {
+    font-size: 14px;
+    font-weight: bold;
+    color: #008cff;
 }
 
 #gm-music button {
@@ -444,8 +434,12 @@ function showPage(pageName) {
     color: white;
     border: none;
     border-radius: 7px;
-    padding: 9px 14px;
+    padding: 9px 15px;
     cursor: pointer;
+}
+
+#gm-music button:hover {
+    background: #0055aa;
 }
 
 #gm-music input {
@@ -453,32 +447,36 @@ function showPage(pageName) {
     accent-color: #008cff;
 }
 
-.gm-controls {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
+#gm-mute {
     margin-top: 12px;
+    width: 100%;
+}
+
+#gm-volume-label {
+    margin-top: 15px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
 }
 </style>
 
 <div id="gm-music">
-    <b>♫ GAMES MODDING</b>
 
-    <div style="margin-top:12px;font-size:14px;">
-        Website Music
+    <div id="gm-music-header">
+        ♫ GAMES MODDING
     </div>
 
     <audio id="gm-audio" loop>
-        <source src="music/music.mp3" type="audio/mpeg">
+        <source src="Download/1018(2).mp3" type="audio/mpeg">
     </audio>
 
-    <div class="gm-controls">
-        <button id="gm-play" onclick="gmToggle()">▶ Play</button>
-        <button id="gm-mute" onclick="gmMute()">🔊 Mute</button>
-    </div>
+    <button id="gm-mute" onclick="gmMute()">
+        🔊 Mute
+    </button>
 
-    <div style="margin-top:14px;font-size:12px;">
-        Volume
+    <div id="gm-volume-label">
+        <span>Volume</span>
+        <span id="gm-volume-number">50%</span>
     </div>
 
     <input
@@ -487,48 +485,47 @@ function showPage(pageName) {
         min="0"
         max="100"
         value="50"
-        oninput="gmSetVolume(this.value)"
     >
+
 </div>
 
 <script>
 const gmAudio = document.getElementById("gm-audio");
-const gmPlay = document.getElementById("gm-play");
 const gmMuteButton = document.getElementById("gm-mute");
 const gmVolume = document.getElementById("gm-volume");
+const gmVolumeNumber = document.getElementById("gm-volume-number");
 
 gmAudio.volume = 0.5;
-
-function gmToggle() {
-    if (gmAudio.paused) {
-        gmAudio.play();
-        gmPlay.textContent = "Ⅱ Pause";
-    } else {
-        gmAudio.pause();
-        gmPlay.textContent = "▶ Play";
-    }
-}
 
 function gmMute() {
     gmAudio.muted = !gmAudio.muted;
 
-    gmMuteButton.textContent =
-        gmAudio.muted ? "🔇 Unmute" : "🔊 Mute";
+    gmMuteButton.textContent = gmAudio.muted
+        ? "🔇 Unmute"
+        : "🔊 Mute";
 }
 
-function gmSetVolume(value) {
-    gmAudio.volume = value / 100;
+gmVolume.addEventListener("input", function() {
+    const volume = Number(this.value);
 
-    if (value > 0) {
+    gmAudio.volume = volume / 100;
+    gmVolumeNumber.textContent = volume + "%";
+
+    if (volume > 0 && gmAudio.muted) {
         gmAudio.muted = false;
         gmMuteButton.textContent = "🔊 Mute";
-    } else {
+    }
+
+    if (volume === 0) {
         gmAudio.muted = true;
         gmMuteButton.textContent = "🔇 Unmute";
     }
-}
+});
+
+// Start music when the visitor first interacts with the website.
+document.addEventListener("click", function startMusic() {
+    gmAudio.play().catch(() => {});
+    document.removeEventListener("click", startMusic);
+}, { once: true });
 </script>
 
-    
-</body>
-</html>
