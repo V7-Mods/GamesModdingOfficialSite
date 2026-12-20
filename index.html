@@ -405,7 +405,7 @@ footer {
 
 
 <script>
-
+-------------------------------------------------------------
 function showPage(pageName) {
 
     const pages = document.querySelectorAll(".page");
@@ -423,5 +423,112 @@ function showPage(pageName) {
 
 </script>
 
+<style>
+#gm-music {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 245px;
+    padding: 15px;
+    background: rgba(8,8,12,0.94);
+    border: 1px solid #008cff;
+    border-radius: 13px;
+    color: white;
+    font-family: Arial;
+    z-index: 9999;
+    box-shadow: 0 0 12px #008cff55;
+}
+
+#gm-music button {
+    background: #087cff;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    cursor: pointer;
+}
+
+#gm-music input {
+    width: 100%;
+    accent-color: #008cff;
+}
+
+.gm-controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+</style>
+
+<div id="gm-music">
+    <b>♫ GAMES MODDING</b>
+
+    <div style="margin-top:12px;font-size:14px;">
+        Website Music
+    </div>
+
+    <audio id="gm-audio" loop>
+        <source src="music/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="gm-controls">
+        <button id="gm-play" onclick="gmToggle()">▶ Play</button>
+        <button id="gm-mute" onclick="gmMute()">🔊 Mute</button>
+    </div>
+
+    <div style="margin-top:14px;font-size:12px;">
+        Volume
+    </div>
+
+    <input
+        id="gm-volume"
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        oninput="gmSetVolume(this.value)"
+    >
+</div>
+
+<script>
+const gmAudio = document.getElementById("gm-audio");
+const gmPlay = document.getElementById("gm-play");
+const gmMuteButton = document.getElementById("gm-mute");
+const gmVolume = document.getElementById("gm-volume");
+
+gmAudio.volume = 0.5;
+
+function gmToggle() {
+    if (gmAudio.paused) {
+        gmAudio.play();
+        gmPlay.textContent = "Ⅱ Pause";
+    } else {
+        gmAudio.pause();
+        gmPlay.textContent = "▶ Play";
+    }
+}
+
+function gmMute() {
+    gmAudio.muted = !gmAudio.muted;
+
+    gmMuteButton.textContent =
+        gmAudio.muted ? "🔇 Unmute" : "🔊 Mute";
+}
+
+function gmSetVolume(value) {
+    gmAudio.volume = value / 100;
+
+    if (value > 0) {
+        gmAudio.muted = false;
+        gmMuteButton.textContent = "🔊 Mute";
+    } else {
+        gmAudio.muted = true;
+        gmMuteButton.textContent = "🔇 Unmute";
+    }
+}
+</script>
+
+    
 </body>
 </html>
